@@ -1,0 +1,751 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFF8F8;
+    color: #3F3034;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 30px;
+}
+
+/* HEADER & NAVIGASI */
+header {
+    background-color: #B87583;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+    border-radius: 4px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #F6DDE2;
+}
+
+.badge-keranjang {
+    display: inline-block;
+    background-color: #B77986;
+    color: white;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    margin-left: 4px;
+}
+
+/* BANNER */
+.banner {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background-image: url("images/banner.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 50px;
+    overflow: hidden;
+}
+
+.banner::before,
+.banner::after {
+    display: none;
+    content: none;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    text-align: left;
+    color: #754B55;
+}
+
+.banner-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #754B55;
+    text-shadow: none;
+}
+
+.banner-content p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #754B55;
+    text-shadow: none;
+}
+
+.banner-content a {
+    font-family: 'Poppins', sans-serif;
+    display: inline-block;
+    background-color: #B87583;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.banner-content a:hover {
+    background-color: #925C69;
+}
+
+/* KATEGORI */
+#kategori {
+    padding: 20px;
+    margin-top: 20px;
+    background-color: #F7E9EC;
+    border-radius: 10px;
+}
+
+#kategori h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #754B55;
+    font-size: 20px;
+}
+
+#kategori ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#kategori li {
+    display: inline-block;
+    background-color: white;
+    color: #B87583;
+    border: 1px solid #B87583;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#kategori li:hover,
+#kategori li.aktif {
+    background-color: #B87583;
+    color: white;
+}
+
+/* PENCARIAN & FILTER PRODUK */
+#produk {
+    margin-top: 20px;
+}
+
+.fitur-produk {
+    margin: 25px 0 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+
+.fitur-produk h2 {
+    margin: 0;
+    color: #754B55;
+}
+
+.kontrol-produk {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.fitur-produk input,
+.fitur-produk select {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.fitur-produk input {
+    min-width: 240px;
+}
+
+/* DAFTAR PRODUK */
+.daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 10px 0 20px;
+}
+
+.produk,
+.produk-card {
+    background-color: white;
+    padding: 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.produk:hover,
+.produk-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.gambar-wrapper {
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.produk img,
+.produk-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.produk:hover img,
+.produk-card:hover img {
+    transform: scale(1.05);
+}
+
+.label-kategori {
+    display: inline-block;
+    background-color: #F7E9EC;
+    color: #B87583;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+.produk h3,
+.produk-card h3 {
+    color: #B87583;
+    margin: 8px 0 6px;
+    font-size: 18px;
+}
+
+.produk p,
+.produk-card p {
+    font-weight: bold;
+    color: #B77986;
+    margin: 0 0 14px;
+    font-size: 16px;
+}
+
+/* RATING PRODUK */
+.rating {
+    margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.bintang {
+    color: #F5B301;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.nilai-rating {
+    color: #B87583;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.jumlah-ulasan {
+    color: #888;
+    font-size: 12px;
+}
+
+.aksi-produk {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.produk button,
+.produk-card button {
+    background-color: #B87583;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.produk button:hover,
+.produk-card button:hover {
+    background-color: #754B55;
+}
+
+.produk-card .btn-detail {
+    background-color: #F7E9EC;
+    color: #B87583;
+    border: 1px solid #B87583;
+    font-weight: normal;
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.produk-card .btn-detail:hover {
+    background-color: #F2DDE2;
+}
+
+.pesan-kosong {
+    grid-column: 1 / -1;
+    text-align: center;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    color: #666;
+}
+
+/* KERANJANG BELANJA */
+.keranjang {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.keranjang h2 {
+    margin-top: 0;
+    color: #754B55;
+}
+
+.item-keranjang {
+    padding: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-keranjang p {
+    margin: 2px 0;
+}
+
+.info-keranjang .nama-item {
+    font-weight: bold;
+    color: #B87583;
+}
+
+.kontrol-keranjang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.item-keranjang button {
+    padding: 6px 12px;
+    cursor: pointer;
+    border: 1px solid #B87583;
+    background-color: #B87583;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.item-keranjang button:hover {
+    background-color: #754B55;
+}
+
+.item-keranjang button.btn-hapus {
+    background-color: #c0392b;
+    border-color: #c0392b;
+    margin-left: 6px;
+}
+
+.item-keranjang button.btn-hapus:hover {
+    background-color: #96281b;
+}
+
+.keranjang hr {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 4px 0;
+}
+
+.keranjang h3 {
+    margin-bottom: 0;
+    color: #754B55;
+    text-align: right;
+}
+
+#total-belanja {
+    color: #B77986;
+}
+
+/* FORM CHECKOUT DAN RINGKASAN PESANAN */
+.checkout,
+.ringkasan-pesanan {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.checkout h2,
+.ringkasan-pesanan h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #754B55;
+}
+
+.checkout form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkout label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #3F3034;
+    margin-top: 4px;
+}
+
+.checkout input,
+.checkout textarea,
+.checkout select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.checkout textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.checkout button,
+.ringkasan-pesanan button {
+    padding: 12px 20px;
+    background-color: #B87583;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.checkout button:hover,
+.ringkasan-pesanan button:hover {
+    background-color: #925C69;
+}
+
+.ringkasan-pesanan {
+    background-color: #FFF0F2;
+    border: 1px solid #E8C7CE;
+}
+
+.ringkasan-pesanan h3 {
+    color: #754B55;
+    margin: 16px 0 8px;
+}
+
+.ringkasan-pesanan p {
+    margin: 8px 0;
+}
+
+/* TENTANG KAMI */
+.tentang-kami {
+    width: 100%;
+    margin: 20px 0;
+    padding: 0;
+}
+
+.kotak-tentang {
+    background-color: white;
+    width: 100%;
+    min-height: 280px;
+    padding: 50px 70px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #F2DDE2;
+    box-shadow: 0 4px 15px rgba(184, 117, 131, 0.10);
+}
+
+.subjudul {
+    color: #B87583;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.tentang-kami h2 {
+    color: #754B55;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.deskripsi {
+    color: #66575A;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px 0 30px;
+}
+
+.penutup {
+    color: #B87583;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* FOOTER DAN KONTAK */
+footer {
+    background-color: #754B55;
+    color: white;
+    text-align: center;
+    padding: 30px 20px 15px;
+    margin-top: 30px;
+}
+
+.daftar-kontak {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.kotak-kontak {
+    background-color: #FFF8F8;
+    color: #754B55;
+    padding: 20px 10px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.kotak-kontak:hover {
+    transform: translateY(-5px);
+}
+
+.ikon-kontak {
+    font-size: 30px;
+    color: #B87583;
+}
+
+.kotak-kontak h3 {
+    color: #B87583;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.kotak-kontak p {
+    color: #754B55;
+    font-size: 12px;
+    margin: 0;
+}
+
+.copyright {
+    border-top: 1px solid #A77B83;
+    margin-top: 25px;
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+.copyright p {
+    margin: 5px;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* TAMPILAN TABLET */
+@media screen and (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    .banner {
+        height: 400px;
+        padding: 20px;
+        background-position: center;
+    }
+
+    .banner-content {
+        width: 65%;
+    }
+
+    .banner-content h1 {
+        font-size: 30px;
+    }
+
+    .banner-content p {
+        font-size: 15px;
+    }
+
+    #beranda {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .banner-gambar {
+        text-align: center;
+        width: 100%;
+    }
+
+    .daftar-produk {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tentang-kami {
+        padding: 30px 20px;
+        margin: 20px auto;
+    }
+}
+
+/* TAMPILAN MOBILE */
+@media screen and (max-width: 600px) {
+    .fitur-produk {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .kontrol-produk {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fitur-produk input,
+    .fitur-produk select {
+        width: 100%;
+        min-width: unset;
+        box-sizing: border-box;
+    }
+
+    .item-keranjang {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .keranjang h3 {
+        text-align: left;
+    }
+
+    .daftar-kontak {
+        grid-template-columns: 1fr;
+    }
+
+    .tentang-kami h2 {
+        font-size: 25px;
+    }
+}
+
+/* TAMPILAN SMARTPHONE */
+@media screen and (max-width: 480px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .banner {
+        height: 350px;
+        padding: 15px;
+    }
+
+    .banner-content {
+        width: 100%;
+    }
+
+    .banner-content h1 {
+        font-size: 25px;
+    }
+
+    .daftar-produk {
+        grid-template-columns: 1fr;
+    }
+
+    #beranda img {
+        width: 100%;
+    }
+}
